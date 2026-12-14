@@ -5,7 +5,7 @@
 Use this page as the public, upload-first entry point for checking a CSV, XLSX,
 or XLS file before making specialist figures. It combines in-memory upload,
 editable coordinate-column assignment, quality and missing-value review,
-shared Data filtering, and simple 2D--4D exploration.
+shared Data filtering, and simple 2D–4D exploration.
 
 ## Basic Workflow
 
@@ -14,13 +14,10 @@ shared Data filtering, and simple 2D--4D exploration.
 2. Review the recognized columns. Any numeric columns can be used as 2D/3D
    axes; assign longitude, latitude, and depth in **Uploaded data columns**
    when a geographic map or geographic 3D view is needed.
-3. Keep **Comparison data source** as `None` for an upload-only view, or add a
-   curated reference source for context.
-4. In Data filtering, choose `Uploaded data`, reference datasets, or both, and
-   click **Apply settings**.
-5. Review the Overview & Quality tab, then use the plot and map tabs.
-6. Download filtered CSV data or interactive figures where the relevant
-   control is provided.
+3. Use Data filtering to select the uploaded data and click **Apply settings**.
+4. To compare with bundled data, use the other visualization pages.
+5. Review **Figure candidates preview and filtered CSV** and **Overview & Quality**. Open **Shared figure controls** for axes, color, palette, missing-color visibility, row limit, and map region; use each tab's controls for settings specific to that view.
+6. Choose a plot or map tab and download its interactive HTML, or download all filtered rows as CSV from the preview or **Data & Export**.
 
 ## 3D Camera Controls
 
@@ -35,7 +32,7 @@ depends on the browser and operating system.
 The application recognizes common English and unambiguous Japanese column
 names. Automatic recognition remains editable. Numeric values that cannot be
 interpreted after standard cleanup are treated as missing and appear in the
-quality review. Internal application metadata is excluded from previews,
+quality review. For recognized numeric fields, unreadable nonempty values are flagged and their original values are recorded in the quality details. Internal application metadata is excluded from previews,
 downloads, and axis menus.
 
 Use **Clear shared uploaded data** in the upload panel to remove the shared
@@ -43,8 +40,7 @@ browser-session upload. It does not modify any local file or bundled dataset.
 
 ## Tabs
 
-- **Overview & Quality**: row counts, missing/valid availability, quality flags,
-  and upload preview.
+- **Overview & Quality**: row counts, missing/valid availability and quality flags.
 - **2D Explore**: arbitrary X-Y scatter, Salinity-d18O, and
   Temperature-Salinity views.
 - **3D / 4D**: selectable X, Y, Z, and color dimensions.
@@ -53,11 +49,16 @@ browser-session upload. It does not modify any local file or bundled dataset.
   and depth columns.
 - **Data & Export**: filtered table and CSV download.
 
+When uploaded rows exceed the row limit, a reproducible sample is used for figures; the filtered CSV still contains all filtered rows.
+
+The preview contains the figure candidates after the row limit is applied; the CSV contains all filtered rows. Each figure reports plotted and excluded candidate rows. Map counts can include eligible locations outside the visible map extent. Missing-color uploaded points can be shown or hidden; fixed-color points do not require a color value unless it is also an axis. **Reverse colormap** applies to all four figure/map tabs and is off by default.
+
 ## Performance And Data Handling
 
 The default **Maximum plotted rows** is 5,000 for responsive Plotly figures.
 The information message states when this cap is active; raise it to at most
-50,000 when the browser and dataset permit. Uploaded files and temporary
-reference-plus-upload data remain in the current Streamlit session only and
+50,000 when the browser and dataset permit. Uploaded files remain in the current Streamlit session only and
 are not saved by the app. Uploading does not alter bundled reference datasets
 or optional persistent **User Excel data**.
+
+Downloaded interactive HTML filenames include the local time when the page prepared the download. A repeated download without a page rerun can use the same name. Saved 2D figures retain their export aspect ratio; 3D figures use the browser's available area.

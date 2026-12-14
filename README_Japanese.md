@@ -7,6 +7,8 @@ EnvGeo-Seawater は、海水の安定同位体・水文データを探索する�
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/envgeo/seawater_map/blob/main/LICENSE)
 [![DOI](https://zenodo.org/badge/626690773.svg)](https://doi.org/10.5281/zenodo.23117783)
 
+**開発版:** 1.3.6.dev0（未リリース）
+
 **最新安定版:** 1.3.5（2026-10-17）— GitHub ReleaseおよびZenodo archive:
 <https://doi.org/10.5281/zenodo.23428743>
 
@@ -21,6 +23,8 @@ EnvGeo-Seawater は、海洋地球化学研究のために海水同位体・水�
 対象とするデータは、安定水同位体（δ18O、δD）、塩分、水温、水深などを含む海洋地球化学・水文データです。
 
 日本周辺で統一した分析手順により得られた EnvGeo Dataset と、NASA GISS、PAGES CoralHydro2k を含む地域・全球の参照データセットを統合しています。約5万件の引用付きレコードを、共通のフィルタリング条件で比較・可視化できます。
+
+EnvGeo Datasetは、京都大学石村研究室の石村豊穂が統一した分析手順に基づいて測定した海水安定同位体データを中核とするデータセットです。分析にはPicarro L2130-iを使用し、茨城工業高等専門学校および京都大学で行いました。水温・塩分などの水文項目や、別の参照データセットの出典は、それぞれの出典情報を参照してください。
 
 このアプリは、海洋地球化学・海洋学における **探索的データ解析** と **再現可能な研究ワークフロー** の両方を支援することを目的としています。
 
@@ -59,7 +63,7 @@ EnvGeo-Seawater は、異なるデータセットとその出典情報を一体�
   経度、緯度、水深、選択変数を扱う 3D/4D 可視化ページ。
 
 - `pages/05_[Utils]_User_Data_Check_Quick_Visualizer.py`
-  参照・CSV/XLSXアップロードデータを扱う User Data Check & Quick Visualizer。共通フィルタ、欠損・品質確認、2D Map、Salinity-d18O、Temperature-Salinity、任意2D/3D/4D、地理3D、フィルタ済みCSV出力を一つの入口へまとめます。
+  CSV/XLSXアップロードデータを扱う User Data Check & Quick Visualizer。共通フィルタ、欠損・品質確認、2D Map、Salinity-d18O、Temperature-Salinity、任意2D/3D/4D、地理3D、フィルタ済みCSV出力を一つの入口へまとめます。
 
 - `pages/06_[Utils]_Data_Overlap_Check.py`
   同梱する参照データセットと、セッション限定の一つのアップロード表について、データ重複候補を読取り専用で確認するページです。Strong／Review候補と照合根拠を出力し、元の観測値を保持したまま、任意の可逆的な表示スクリーンにも対応します。
@@ -85,12 +89,6 @@ EnvGeo-Seawater は、異なるデータセットとその出典情報を一体�
 - `pages/80_Correlation_Overview.py`
   手書きで開発してきた元の探索ワークフローを保存するアーカイブ表示ページです。開発記録として残し、新機能は追加しません。
 
-- `pages/90_Integrated_Visualizer_beta.py`
-  試作統合ページ。既存の可視化ワークフローを1ページ内から選択実行できる互換モード、既存ページへのユーザーデータ一時結合、海域プリセット付きの共通フィルタ・タブ切り替えモードを含みます。独立アップロードページはアップロード起点の別ワークフローのため、統合ページ内の選択肢からは外しています。
-
-- `pages/99_Environment_Check.py`
-  ローカル開発用の環境診断ラッパーページ。ローカル環境確認には有用ですが、公開 Streamlit サイドバーに表示するページではありません。
-
 ### 安定版の公開ページ
 
 安定版v1.3.5には、Page 03、04、05、31、32、34、35、37、53、80 を含めます。Page 90、91、99 は開発・ローカル診断用であり、安定版の配布パッケージおよび公開 Streamlit サイドバーには含めません。
@@ -115,7 +113,7 @@ source checkoutでは、同じ診断を`streamlit run tools/env_check_streamlit.
 
 可視化ページのブラウザアップロードから、CSV/XLSX の測定データを現在の
 Streamlit セッションへ読み込みます。`User Data Check & Quick Visualizer` は、
-品質確認と簡易2D--4D可視化のためのアップロード起点ページです。対応する個別
+品質確認と簡易2D–4D可視化のためのアップロード起点ページです。対応する個別
 ページでも、共通の Data filtering 内に `Uploaded data` が表示されます。
 
 リポジトリには、常時読み込みの `User Excel data` 運用を確認するためのゼロ値の
@@ -156,7 +154,7 @@ EnvGeo-Seawater は、同位体データと水文データを統合的に探索�
 
 ## データの特徴
 
-このアプリには、日本周辺を対象とする EnvGeo Dataset と、全球規模のデータが含まれています。EnvGeo Dataset の一部は、著者が統一した手法・基準で分析したものであり、航海や観測期間をまたいだ比較に適しています。
+このアプリには、日本周辺を対象とする EnvGeo Dataset と、別の地域・全球参照データが含まれています。EnvGeo Datasetの海水安定同位体測定値は統一した分析手順に基づき、航海や観測期間をまたいだ比較を支えます。別の参照データセットには、それぞれの分析方法と来歴があります。
 
 EnvGeo Dataset の主な特徴は次の通りです。
 
@@ -178,7 +176,7 @@ EnvGeo Dataset の主な特徴は次の通りです。
 [`docs/THIRD_PARTY_NOTICES_Japanese.md`](https://github.com/envgeo/seawater_map/blob/main/docs/THIRD_PARTY_NOTICES_Japanese.md)を参照してください。
 
 - アプリで直接利用できる標準化済み形式で提供
-- 未公表データや制限付きデータは含めない方針
+- EnvGeoプロジェクト独自の未公表・利用制限付きデータは同梱しません。第三者データベースには、提供者が原提供者の許可を得て公開したデータが含まれる場合があります。その中には、提供時に未公表とされた記録もあります。利用時は各出典の引用・利用条件を確認してください。
 
 正式な公開・リリース前には、各データセットのライセンス、再配布条件、推奨引用を再確認する必要があります。
 
@@ -191,6 +189,11 @@ NASA GISSとPAGES CoralHydro2kを含む統合データセットでは、同じ�
 ---
 
 ## インストールと必要環境
+
+標準インストールには、Cloud環境などでもMatplotlibの図に日本語を表示できるよう、
+`japanize-matplotlib`を含めています。ソースから実行する場合、このパッケージがなくても、
+対応する日本語フォントがローカルにあれば代わりに使えます。どちらもなくてもアプリは動作しますが、
+静的な図の日本語が正しく表示されない場合があります。
 
 最終wheelは、継続的インテグレーションで **Python 3.10 と 3.12** により検証しています。リリース基準は **Python 3.10.15 / Streamlit 1.42** と **Python 3.12.14 / Streamlit 1.63**、Plotly 5.24です。ローカル導入には **Python 3.12を推奨**します。Python 3.13 は、どのプラットフォームでも依存関係のネイティブビルドが必要になることがあるため、条件付きサポートです。試験記録と環境構成は `docs/streamlit_migration_Japanese.md` を参照してください。
 
@@ -326,8 +329,6 @@ GitHub Actions の CI は push、pull request、手動起動時に Linux 上の 
 公開前チェックリストや開発メモなど、READMEより詳しい補助ドキュメントは `docs/` にまとめます。
 
 - [図付きオンライン利用ガイド](https://envgeo.github.io/seawater_map/): 安定版向けの英日ページ別操作手順を公開しています。
-
-- [`ROADMAP_Japanese.md`](ROADMAP_Japanese.md): 安定版v1.3.5以降に検討する公開ロードマップ。
 
 - `docs/THIRD_PARTY_NOTICES_Japanese.md`: 同梱する第三者データ・地理空間資産の出典、帰属表示、適用範囲をまとめた簡潔な通知。
 
@@ -497,8 +498,7 @@ Ishimura, T. (2026).
 *EnvGeo-Seawater: An Interactive Platform for Exploring Seawater Isotope and Hydrographic Data* (Version 1.3.5). Zenodo.
 https://doi.org/10.5281/zenodo.23428743
 
-上部の DOI バッジは全版共通の concept DOI（`10.5281/zenodo.23117783`）を示します。使用した版が
-分かる場合は、固定版v1.3.5 DOI（`10.5281/zenodo.23428743`）を引用してください。解析で利用した各元データ提供者も併せて引用してください。
+上部の DOI バッジは全版共通の concept DOI（`10.5281/zenodo.23117783`）を示します。固定版v1.3.5 DOI（`10.5281/zenodo.23428743`）はアーカイブ済みの安定版v1.3.5を指し、現在の開発版1.3.6.dev0を指すものではありません。実際に使用した版に固定版DOIがあれば、そのDOIを引用してください。論文などには、適切であればアーカイブ済みの安定版を推奨します。開発版を使う場合はconcept DOIに加えてリポジトリURLと正確なコミットを記録し、未コミットの変更も別途保存してください。concept DOIだけでは特定の開発時点の状態を識別・保存できません。解析で利用した各元データ提供者も併せて引用してください。
 
 ---
 
