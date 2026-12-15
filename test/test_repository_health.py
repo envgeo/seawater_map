@@ -28,13 +28,13 @@ def _markdown_image_paths(markdown_text: str):
 
 # Every stable Streamlit page should at least be valid Python syntax.
 # 安定版ページがPython構文として壊れていないことを確認する。
-def test_stable_streamlit_pages_compile():
+def test_stable_streamlit_pages_compile(tmp_path):
     python_files = [ROOT / "home.py", ROOT / "envgeo_utils.py"]
     python_files.extend(sorted((ROOT / "pages").glob("*.py")))
     python_files.extend(sorted((ROOT / "tools").glob("*.py")))
 
-    for path in python_files:
-        py_compile.compile(str(path), doraise=True)
+    for index, path in enumerate(python_files):
+        py_compile.compile(str(path), cfile=str(tmp_path / f"{index}.pyc"), doraise=True)
 
 
 # Matplotlib figures must be saved explicitly, and Cartopy data must be drawn on GeoAxes.

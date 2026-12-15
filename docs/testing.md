@@ -14,7 +14,7 @@ python -m pytest -q test
 
 For a focused check, specify the relevant file, for example `python -m pytest -q test/test_depth_profile_grouping.py`. `test/conftest.py` makes the app root available to tests. An individual test can produce multiple cases through parameterization; the number of cases therefore differs from the number of functions.
 
-CI runs the suite on Python 3.10 and 3.12, builds a wheel and checks an isolated installation. The development source tree has 13 tracked pages, including the development Integrated Visualizer and the earthquake information page. The wheel includes 11 supported pages and the separate diagnostic tool; pages 90, 91 and the local diagnostic page 99 are excluded. Local generated caches are not release files.
+CI runs the full suite on Python 3.10 and 3.12 using two pytest-xdist workers, builds a wheel and checks an isolated installation. To reproduce CI locally, run `python -m pytest -q -n 2 --durations=20 test`. For a serial comparison, use `-n 0`; manual workflow runs also offer `workers=0`. Both modes retain the wheel checks. The wheel includes 11 supported pages and the separate diagnostic tool; pages 90, 91 and the local diagnostic page 99 are excluded. Local generated caches are not release files.
 
 ## Test files
 
