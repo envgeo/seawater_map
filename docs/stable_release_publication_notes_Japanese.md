@@ -46,7 +46,7 @@ ignore設定は既に追跡されているファイルを解除しないため�
 
 ## データと研究者個人のファイル
 
-現行の学術利用packageには、`dataset/*.xlsx`の各workbookを、出典引用、来歴、出典からworkbookへの
+現行の学術利用packageには、`pyproject.toml`に明示した`dataset/`内の5つのworkbookを、出典引用、来歴、出典からworkbookへの
 変換記録とともに収録します。同梱は所有権を移転せず、将来のdatasetの扱いを自動的に決めるものでも
 ありません。[データセット再配布根拠の監査](dataset_redistribution_audit_Japanese.md)と
 [同梱資産・データ来歴一覧](provenance_inventory_Japanese.md)を参照してください。
