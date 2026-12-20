@@ -16,6 +16,8 @@ For a focused check, specify the relevant file, for example `python -m pytest -q
 
 CI runs the full suite on Python 3.10 and 3.12 using two pytest-xdist workers, builds a wheel and checks an isolated installation. To reproduce CI locally, run `python -m pytest -q -n 2 --durations=20 test`. For a serial comparison, use `-n 0`; manual workflow runs also offer `workers=0`. Both modes retain the wheel checks. The wheel includes 11 supported pages and the separate diagnostic tool; pages 90, 91 and the local diagnostic page 99 are excluded. Local generated caches are not release files.
 
+The current CI runs on push, pull request, and manual dispatch. It builds a wheel but not an sdist, so check the sdist separately before release. See `.github/workflows/ci.yml` for the exact steps.
+
 ## Test files
 
 | File in `test/` | Main scope |

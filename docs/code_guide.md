@@ -26,7 +26,8 @@ For the current publication scope, see
 |---|---|---|
 | `03_[Interactive]_2Dplus_Visualizer.py` | Interactive 2-D comparison views. | Preserve Plotly Box/Lasso behaviour and the distinction between observations and reference contours. |
 | `04_[Interactive]_3D_4D_Visualizer.py` | Interactive 3-D/4-D visualisation. | HTML export is self-contained except for online map tiles. |
-| `05_User_Data_Check_Quick_Visualizer.py` | Upload-first quality check and simple 2-D–4-D exploration. | Keep uploaded-marker settings before filtering and retain data-origin distinctions. |
+| `05_[Utils]_User_Data_Check_Quick_Visualizer.py` | Upload-first quality check and simple 2-D–4-D exploration. | Keep uploaded-marker settings before filtering and retain data-origin distinctions. |
+| `06_[Utils]_Data_Overlap_Check.py` | Compare datasets for potential overlaps. | Preserve matching criteria, candidate review, and CSV export. |
 | `31_Salinity-d18O_Relationship.py` | Salinity–δ18O relationships. | Uses shared filtering and optional uploaded overlays. |
 | `32_Isotope_Hydrographic_Mapping.py` | Plotly and Cartopy mapping. | Use bundled Natural Earth land; do not reintroduce automatic Natural Earth downloads. |
 | `34_T-S_diagram.py` | T–S diagram and approximate σ0 reference contours. | Reference contours are not pointwise density. |

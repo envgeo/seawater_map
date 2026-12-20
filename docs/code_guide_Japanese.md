@@ -24,7 +24,8 @@
 |---|---|---|
 | `03_[Interactive]_2Dplus_Visualizer.py` | 対話的2-D比較。 | PlotlyのBox/Lasso選択と、観測データと参照等値線の区別を維持する。 |
 | `04_[Interactive]_3D_4D_Visualizer.py` | 対話的3-D／4-D可視化。 | HTMLはオンライン地図タイル以外を自己完結で出力する。 |
-| `05_User_Data_Check_Quick_Visualizer.py` | アップロード優先QCと簡易2-D–4-D探索。 | アップロード記号設定をフィルターより前に保ち、データ出所の区別を維持する。 |
+| `05_[Utils]_User_Data_Check_Quick_Visualizer.py` | アップロード優先QCと簡易2-D–4-D探索。 | アップロード記号設定をフィルターより前に保ち、データ出所の区別を維持する。 |
+| `06_[Utils]_Data_Overlap_Check.py` | データ間の重複候補を確認。 | 判定条件と候補の確認・CSV出力を維持する。 |
 | `31_Salinity-d18O_Relationship.py` | 塩分–δ18O関係。 | 共通フィルターと任意のアップロードオーバーレイを使う。 |
 | `32_Isotope_Hydrographic_Mapping.py` | Plotly／Cartopy地図。 | 同梱Natural Earth陸域を使い、自動Natural Earthダウンロードを再導入しない。 |
 | `34_T-S_diagram.py` | T–S図と近似σ0参照等値線。 | 参照等値線は各点の密度ではない。 |
