@@ -2,15 +2,16 @@
 
 [日本語版](ROADMAP_Japanese.md)
 
-This roadmap describes possible directions after the stable v1.3.5 release. It
-is not a schedule or a commitment to implement every item. The public stable
-release remains the reference for currently supported functionality.
+This roadmap describes possible directions after the planned v1.3.6 release.
+Version 1.3.6 is an unpublished release candidate; v1.3.5 remains the latest
+public stable release. This is not a schedule or a commitment to implement every
+item. The public stable release remains the reference for supported functionality.
 
 ## Data stewardship and comparison collections
 
-- Assess published Around Japan comparison datasets before inclusion. Any new
-  bundled data must have documented provenance, redistribution terms, required
-  citation, transformations, and regression tests.
+- The published Around Japan comparison dataset is already bundled. Assess any
+  additions before inclusion, documenting provenance, redistribution terms,
+  required citations, transformations, and regression tests.
 - Continue to distinguish project data, cited external comparison collections,
   and session-only user uploads in the interface and documentation.
 
@@ -46,6 +47,6 @@ release remains the reference for currently supported functionality.
   releases over broad refactoring of the stable application.
 - Keep citation records current as datasets and releases evolve.
 
-For detailed internal planning and experimental development, see the separate
-development repositories rather than this stable-release roadmap. Detailed
+This concise roadmap is maintained across the project repositories. Detailed
+internal plans and experimental work are maintained separately; detailed
 `TODO.md` files are intentionally excluded from the stable repository.
