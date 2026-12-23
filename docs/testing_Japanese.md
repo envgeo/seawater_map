@@ -14,7 +14,7 @@ python -m pytest -q test
 
 必要なファイルだけを確認する場合は、例えば `python -m pytest -q test/test_depth_profile_grouping.py` と指定します。`test/conftest.py` は、テストからアプリの共通処理を読み込めるようにします。１つのテスト関数を複数条件で実行する場合があるため、関数数とテスト件数は一致しません。
 
-CIではPython 3.10・3.12で全テストをpytest-xdistの2ワーカーで実行し、wheelを作成して隔離環境にインストールした結果も確認します。手元で再現するには `python -m pytest -q -n 2 --durations=20 test`、直列で比較するには `-n 0` を使います。手動実行でも `workers=0` を選択でき、どちらもwheelを確認します。wheelにはサポート対象の11ページと別途診断ツールを含み、ページ90・91とローカル診断用ページ99は含めません。ローカルのキャッシュは配布対象ではありません。
+開発版のCIはPython 3.10／Streamlit 1.55.0とPython 3.12／Streamlit 1.63.0の組み合わせで実行します。各ジョブでテストとwheelの作成を行い、同じStreamlitの版を使った隔離環境へのインストールも確認します。開発用ソースでは、開発用のIntegrated Visualizerと地震情報ページを含む13ページを追跡します。wheelにはサポート対象の11ページと別途診断ツールを含み、ページ90・91とローカル診断用ページ99は含めません。ローカルのキャッシュは配布対象ではありません。
 
 現在のCIはpush・pull request・手動実行で動作し、wheelを作成します。sdistはCIでは作成しないため、公開前に別途確認します。具体的な手順は `.github/workflows/ci.yml` を参照してください。
 
