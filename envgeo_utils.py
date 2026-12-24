@@ -140,6 +140,7 @@ MANUAL_FILTER_APPLY_NOTE = (
     ":red[Change filters, then click **Apply settings** above or below.]"
 )
 AUTO_APPLY_NOTE = ":blue[Changes in this section are applied automatically.]"
+AUTO_APPLY_SCROLL_NOTE = f"{AUTO_APPLY_NOTE} :blue[Scroll to see all settings.]"
 MAP_AREA_HELP_TEXT = "Map center, extent, colormap, and figure settings can be adjusted in the sidebar."
 AREA_FILTER_MANUAL = "Manual / full data range"
 AREA_FILTER_HELP_TEXT = (
